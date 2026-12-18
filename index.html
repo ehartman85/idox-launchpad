@@ -163,11 +163,11 @@
 
         <!-- Desktop Portal Links -->
         <nav class="flex items-center gap-1 text-xs font-semibold shrink-0" aria-label="Idox Portals">
-          <a href="https://idox.studio" class="px-3 py-1.5 rounded-lg text-[#4A6356] hover:text-[#14261E] hover:bg-[#F1F5F3] transition-colors whitespace-nowrap">Hub</a>
-          <a href="https://grants.idox.studio" class="px-3 py-1.5 rounded-lg text-[#4A6356] hover:text-[#14261E] hover:bg-[#F1F5F3] transition-colors whitespace-nowrap">Grants</a>
-          <a href="https://launchpad.idox.studio" class="px-3 py-1.5 rounded-lg bg-[#E7F0EB] text-[#1D3C2E] border border-[#1D3C2E]/20 whitespace-nowrap">Launchpad</a>
-          <a href="https://dao.idox.studio" class="px-3 py-1.5 rounded-lg text-[#4A6356] hover:text-[#14261E] hover:bg-[#F1F5F3] transition-colors whitespace-nowrap">DAO Station</a>
-        </nav>
+  <a href="https://idox.studio" class="px-3 py-1.5 rounded-lg text-[#4A6356] hover:text-[#14261E] hover:bg-[#F1F5F3] whitespace-nowrap">Hub</a>
+  <a href="https://grants.idox.studio" class="px-3 py-1.5 rounded-lg text-[#4A6356] hover:text-[#14261E] hover:bg-[#F1F5F3] whitespace-nowrap">Grants</a>
+  <a href="https://launchpad.idox.studio" class="px-3 py-1.5 rounded-lg bg-[#E7F0EB] text-[#1D3C2E] border border-[#1D3C2E]/20 whitespace-nowrap">Launchpad</a>
+  <a href="https://dao.idox.studio" class="px-3 py-1.5 rounded-lg text-[#4A6356] hover:text-[#14261E] hover:bg-[#F1F5F3] whitespace-nowrap">DAO Station</a>
+</nav>
       </div>
 
       <!-- Right: Network Switcher + Demo Mode + Adena Wallet -->
@@ -175,10 +175,10 @@
         <!-- Mainnet / Onyx Switcher -->
         <div class="inline-flex items-center rounded-full bg-warmsoft border border-warmborder p-0.5 text-[11px] font-mono">
           <button id="net-btn-mainnet" onclick="switchNetwork('mainnet')" class="px-2.5 py-1 rounded-full font-semibold transition-colors bg-forest text-white">
-            Mainnet (gnoland-1)
+            Mainnet
           </button>
           <button id="net-btn-onyx" onclick="switchNetwork('onyx')" class="px-2.5 py-1 rounded-full font-semibold transition-colors text-olive hover:text-charcoal">
-            Onyx (onyx-1)
+            Onyx
           </button>
         </div>
 
@@ -231,7 +231,7 @@
         <div class="max-w-3xl space-y-2">
           <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-forest-soft border border-forest/15 text-forest font-mono text-[11px] font-semibold">
             <span class="w-1.5 h-1.5 rounded-full bg-forest"></span>
-            <span id="hero-net-label">Connected to Gno.land Mainnet (gnoland-1)</span>
+            <span id="hero-net-label">Connected to Gno.land Mainnet</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-charcoal">
             Milestone-Gated Launchpad &amp; Credit Pools
@@ -544,7 +544,7 @@
       mainnet: {
         id: 'mainnet',
         chainId: 'gnoland-1',
-        label: 'Gno.land Mainnet (gnoland-1)',
+        label: 'Gno.land Mainnet',
         rpc: 'https://rpc.gno.land:443',
         explorer: 'https://gno.land/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne',
         idoxRealmPath: 'gno.land/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/idox',
@@ -839,7 +839,7 @@
     ];
 
     const FALLBACK_POSTS = [
-      { sender: 'g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne', body_or_cid: 'IDOX Protocol rooms live on Gno.land Mainnet (gnoland-1). Launchpad LPs and verified builders can coordinate here.', block_height: 2327693 },
+      { sender: 'g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne', body_or_cid: 'IDOX Protocol rooms live on Gno.land Mainnet. Launchpad LPs and verified builders can coordinate here.', block_height: 2327693 },
       { sender: AI_AGENT_ADDR, body_or_cid: 'Scoped agent-session-1 online. Monitoring milestone proofs and Risk Memo updates across idox and idox_pools.', block_height: 2327710 }
     ];
 
