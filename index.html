@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Idox Launchpad — Milestone-Gated Community Launchpad &amp; Credit Pools (launchpad.idox.studio)</title>
+  <title>IDOX Launchpad — Investment into Dreams Opportunity and Experience</title>
 
   <!-- Geometric Sri Yantra Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='96' fill='%23FFFFFF' stroke='%231F4D3A' stroke-width='3.5'/%3E%3Ccircle cx='100' cy='100' r='88' fill='none' stroke='%231F4D3A' stroke-width='1.2'/%3E%3Cpolygon points='100,14 18,124 182,124' fill='none' stroke='%231F4D3A' stroke-width='1.8'/%3E%3Cpolygon points='100,36 40,148 160,148' fill='none' stroke='%231F4D3A' stroke-width='1.8'/%3E%3Cpolygon points='100,186 18,76 182,76' fill='none' stroke='%231F4D3A' stroke-width='1.8'/%3E%3Ccircle cx='100' cy='103' r='4.5' fill='%23B45309'/%3E%3C/svg%3E" />
@@ -192,7 +192,7 @@
           Demo Mode: OFF
         </button>
 
-        <!-- Adena Wallet Connect Button + Soulbound Credential Badge -->
+        <!-- Adena Wallet Connect Button + Verified Badge Badge -->
         <div class="inline-flex items-center gap-1.5">
           <button
             id="adena-connect-btn"
@@ -206,7 +206,7 @@
             id="adena-cred-pill"
             onclick="handleCredPillClick()"
             class="hidden px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-bold transition-colors border"
-            title="Soulbound Credential Status on idox_creds"
+            title="Verified Badge Status on idox_creds"
           ></button>
         </div>
       </div>
@@ -237,7 +237,7 @@
             Milestone-Gated Launchpad &amp; Credit Pools
           </h1>
           <p class="text-sm text-olive leading-relaxed">
-            Verified builders pitch projects backed by Soulbound <code class="font-mono text-forest font-medium">idox_creds</code> licenses. LPs co-fund <code class="font-mono text-forest font-medium">idox_pools</code> Senior/Junior tranches or DeFi-Lite credit pools, and capital unlocks step-by-step only as milestones pass AI auditing and deterministic GnoVM guardrails.
+            Verified builders pitch projects backed by Soulbound <code class="font-mono text-forest font-medium">idox_creds</code> licenses. LPs co-fund <code class="font-mono text-forest font-medium">idox_pools</code> Senior/Junior tranches or Shared Funding Pools credit pools, and capital unlocks step-by-step only as milestones pass AI auditing and deterministic GnoVM guardrails.
           </p>
         </div>
 
@@ -426,11 +426,11 @@
           <label class="block font-semibold text-charcoal">Select Tranche</label>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="tranche-btn-senior" onclick="selectTranche('senior')" class="p-3 rounded-xl border text-left transition-colors bg-forest-soft border-forest text-forest">
-              <div class="font-bold">Senior Tranche</div>
+              <div class="font-bold">Priority (Senior) Tier</div>
               <div id="fund-senior-apr" class="font-mono text-[11px] mt-0.5">8.0% APR · Priority</div>
             </button>
             <button type="button" id="tranche-btn-junior" onclick="selectTranche('junior')" class="p-3 rounded-xl border text-left transition-colors bg-canvas border-warmborder text-charcoal">
-              <div class="font-bold">Junior Tranche</div>
+              <div class="font-bold">Growth (Junior) Tier</div>
               <div id="fund-junior-apr" class="font-mono text-[11px] mt-0.5">15.0% APR · First-Loss</div>
             </button>
           </div>
@@ -578,7 +578,7 @@
         onChainId: 1,
         realmType: 'idox_pools',
         liveOnChain: false,
-        title: 'Alachua Rehab Tranched Facility',
+        title: 'Community Startup Launchpad Pool',
         pitch: 'Residential rehab credit facility on US-FL-ALACHUA-01234 with 8.0% Senior / 15.0% Junior waterfall and a 10% append-only contingency sleeve.',
         status: 'NEEDS_FUNDING',
         category: 'CONSTRUCTION_REHAB',
@@ -983,7 +983,7 @@
         if (el.textContent === 'syncing…') el.textContent = 'offline';
       }
 
-      // 2. Live DeFi-Lite pools (idox:json/defi)
+      // 2. Live Shared Funding Pools pools (idox:json/defi)
       try {
         const rawDefi = await abciQuery('vm/qrender', `${net.idoxRealmPath}:json/defi`);
         if (rawDefi && rawDefi.trim().startsWith('{')) {
@@ -1006,8 +1006,8 @@
                   onChainId: Number(lp.id),
                   realmType: 'idox_defi',
                   liveOnChain: true,
-                  title: lp.title || `DeFi-Lite Pool #${lp.id}`,
-                  pitch: `Live on-chain DeFi-Lite pool (${lp.category || 'DEFI_CREDIT'}) synced directly from ${net.chainId}.`,
+                  title: lp.title || `Shared Funding Pools Pool #${lp.id}`,
+                  pitch: `Live on-chain Shared Funding Pools pool (${lp.category || 'DEFI_CREDIT'}) synced directly from ${net.chainId}.`,
                   status: funded >= target && target > 0 ? 'IN_PROGRESS' : 'NEEDS_FUNDING',
                   category: lp.category || 'DEFI_CREDIT',
                   targetGnot: target,
@@ -1028,7 +1028,7 @@
                     creds: ['gno_builder'],
                     github: 'https://github.com/ehartman85/IDOX'
                   },
-                  riskMemo: { agentId: 'idox-agent-v1', grade: 'A', score: 90, summary: 'Live on-chain DeFi-Lite pool verified via abci_query.', reportHash: 'ipfs://QmLivePool' },
+                  riskMemo: { agentId: 'idox-agent-v1', grade: 'A', score: 90, summary: 'Live on-chain Shared Funding Pools pool verified via abci_query.', reportHash: 'ipfs://QmLivePool' },
                   milestones: [
                     { title: 'Tranche 1: Pool Execution', amountGnot: target, badge: 'gno_builder', status: 'PENDING', proofHash: '', auditNote: 'Live on-chain pool.' }
                   ]
@@ -1478,10 +1478,10 @@
             <div class="font-mono text-[10px] font-bold uppercase text-olive">Funding &amp; Yield Economics</div>
             <div class="flex justify-between"><span class="text-olive">Seeded / Target:</span><strong class="font-mono text-charcoal">${fmtGnot(p.seededGnot)} / ${fmtGnot(p.targetGnot)} GNOT (${fundPct}%)</strong></div>
             ${p.seniorApr ? `
-              <div class="flex justify-between"><span class="text-olive">Senior Tranche:</span><strong class="font-mono text-forest">${fmtGnot(p.seniorTarget)} GNOT @ ${p.seniorApr}% APR</strong></div>
-              <div class="flex justify-between"><span class="text-olive">Junior Tranche:</span><strong class="font-mono text-amberaccent">${fmtGnot(p.juniorTarget)} GNOT @ ${p.juniorApr}% APR</strong></div>
+              <div class="flex justify-between"><span class="text-olive">Priority (Senior) Tier:</span><strong class="font-mono text-forest">${fmtGnot(p.seniorTarget)} GNOT @ ${p.seniorApr}% APR</strong></div>
+              <div class="flex justify-between"><span class="text-olive">Growth (Junior) Tier:</span><strong class="font-mono text-amberaccent">${fmtGnot(p.juniorTarget)} GNOT @ ${p.juniorApr}% APR</strong></div>
             ` : `
-              <div class="flex justify-between"><span class="text-olive">DeFi-Lite Yield:</span><strong class="font-mono text-forest">${((p.fixedYieldBps || 0) / 100).toFixed(1)}% Fixed</strong></div>
+              <div class="flex justify-between"><span class="text-olive">Shared Funding Pools Yield:</span><strong class="font-mono text-forest">${((p.fixedYieldBps || 0) / 100).toFixed(1)}% Fixed</strong></div>
             `}
             <div class="flex justify-between"><span class="text-olive">Contingency Sleeve:</span><strong class="font-mono text-charcoal">${p.contingencyPct}%</strong></div>
           </div>
